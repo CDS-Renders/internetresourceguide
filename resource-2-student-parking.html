@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Penn State Student Parking — Park Smarter at Penn State</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1e2d5a;
+    --navy-dark: #111d3c;
+    --steel: #7a9cc4;
+    --cream: #f4f6f9;
+    --white: #ffffff;
+    --text: #2a2a2a;
+    --text-muted: #666;
+    --border: #d0d8e4;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Source Sans 3',sans-serif; background:var(--cream); color:var(--text); font-weight:300; line-height:1.7; }
+
+  /* NAV */
+  nav { background:var(--navy-dark); position:sticky; top:0; z-index:100; border-bottom:3px solid var(--steel); }
+  .nav-inner { max-width:1100px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:0 2rem; height:60px; }
+  .nav-logo { font-family:'Playfair Display',serif; color:var(--white); font-size:1.1rem; text-decoration:none; }
+  .nav-logo span { color:#c8d8ee; }
+  nav ul { list-style:none; display:flex; gap:2rem; }
+  nav a { color:rgba(255,255,255,0.75); text-decoration:none; font-size:0.85rem; font-weight:400; letter-spacing:0.08em; text-transform:uppercase; transition:color 0.2s; }
+  nav a:hover { color:#fff; }
+
+  /* BREADCRUMB */
+  .breadcrumb { background:var(--navy); padding:0.75rem 2rem; }
+  .breadcrumb-inner { max-width:1100px; margin:0 auto; font-size:0.8rem; color:rgba(255,255,255,0.55); display:flex; gap:0.5rem; align-items:center; }
+  .breadcrumb a { color:rgba(255,255,255,0.55); text-decoration:none; }
+  .breadcrumb a:hover { color:#fff; }
+  .breadcrumb span { color:rgba(255,255,255,0.3); }
+
+  /* PAGE HEADER */
+  .page-header { background:var(--navy); color:var(--white); padding:3.5rem 2rem 3rem; }
+  .page-header-inner { max-width:1100px; margin:0 auto; }
+  .section-tag { display:inline-block; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.25); color:rgba(255,255,255,0.85); font-size:0.7rem; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; padding:0.3rem 0.9rem; margin-bottom:1rem; }
+  .resource-num { font-family:'Playfair Display',serif; font-size:0.9rem; color:var(--steel); margin-bottom:0.4rem; letter-spacing:0.1em; }
+  .page-header h1 { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,4vw,2.8rem); font-weight:900; line-height:1.15; margin-bottom:1rem; }
+  .visit-link { display:inline-flex; align-items:center; gap:0.5rem; background:var(--steel); color:var(--white); text-decoration:none; font-size:0.85rem; font-weight:600; padding:0.6rem 1.2rem; letter-spacing:0.05em; transition:background 0.2s; margin-top:0.5rem; }
+  .visit-link:hover { background:#5a80aa; }
+  .visit-link::after { content:'→'; }
+
+  /* MAIN CONTENT */
+  .content-wrap { max-width:1100px; margin:0 auto; padding:3rem 2rem 4rem; display:grid; grid-template-columns:1fr 340px; gap:3rem; align-items:start; }
+  @media(max-width:768px) { .content-wrap { grid-template-columns:1fr; } }
+
+  /* ABSTRACT */
+  .abstract-card { background:var(--white); border:1px solid var(--border); padding:2.5rem; }
+  .abstract-card h2 { font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--navy); margin-bottom:1.25rem; padding-bottom:0.75rem; border-bottom:2px solid var(--navy); }
+  .abstract-body { font-size:1.05rem; line-height:1.85; color:var(--text); }
+  .abstract-body p { margin-bottom:1rem; }
+  .abstract-body p:last-child { margin-bottom:0; }
+
+  /* SIDEBAR */
+  .sidebar { display:flex; flex-direction:column; gap:1.5rem; }
+  .tip-card { background:var(--navy); color:var(--white); padding:1.75rem; }
+  .tip-card h3 { font-family:'Playfair Display',serif; font-size:1rem; margin-bottom:0.75rem; color:#c8d8ee; }
+  .tip-card p { font-size:0.95rem; line-height:1.7; color:rgba(255,255,255,0.82); }
+  .info-card { background:var(--white); border:1px solid var(--border); padding:1.75rem; }
+  .info-card h3 { font-family:'Playfair Display',serif; font-size:1rem; color:var(--navy); margin-bottom:0.75rem; }
+  .info-card a { display:block; color:var(--navy); font-size:0.88rem; word-break:break-all; text-decoration:none; border-bottom:1px dashed var(--border); padding-bottom:0.75rem; margin-bottom:0.75rem; }
+  .info-card a:hover { color:var(--steel); }
+  .info-card p { font-size:0.85rem; color:var(--text-muted); }
+
+  /* PAGINATION */
+  .pagination { max-width:1100px; margin:0 auto; padding:0 2rem 4rem; display:flex; justify-content:space-between; gap:1rem; }
+  .pag-btn { display:inline-flex; align-items:center; gap:0.5rem; background:var(--white); border:1px solid var(--border); color:var(--navy); text-decoration:none; font-size:0.88rem; font-weight:600; padding:0.75rem 1.25rem; transition:background 0.2s; }
+  .pag-btn:hover { background:var(--navy); color:var(--white); }
+  .pag-btn.prev::before { content:'←'; }
+  .pag-btn.next::after { content:'→'; }
+  .pag-btn.back { background:var(--navy-dark); color:var(--white); border-color:var(--navy-dark); }
+  .pag-btn.back:hover { background:var(--navy); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Park <span>Smarter</span> at Penn State</a>
+    <ul>
+      <li><a href="index.html#location">Location</a></li>
+      <li><a href="index.html#permits">Permits</a></li>
+      <li><a href="index.html#alternatives">Alternatives</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="index.html">Home</a>
+    <span>/</span>
+    <a href="index.html#permits">Permit & Reservation Options</a>
+    <span>/</span>
+    Penn State Student Parking
+  </div>
+</div>
+
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="section-tag">Section 2 · Permits & Reservations</div>
+    <div class="resource-num">Resource 2</div>
+    <h1>Penn State Student Parking</h1>
+    <a href="https://transportation.psu.edu/student-parking" target="_blank" class="visit-link">Visit Student Parking</a>
+  </div>
+</div>
+
+<div class="content-wrap">
+  <div class="abstract-card">
+    <h2>Abstract</h2>
+    <div class="abstract-body">
+      <p>Penn State's <a href="https://transportation.psu.edu/student-parking" target="_blank" style="color:var(--navy);font-weight:600;text-underline-offset:3px;">Student Parking</a> website provides an overview of each parking permit available to students, outlining the semester rates and purchasing method for each option. The most cost-effective permit grants access to the commuter lot — though as the most affordable option, it is also the furthest from the academic core of campus.</p>
+        <p>Students should use this resource in coordination with the Interactive Campus Map to compare lot locations against their class schedules before purchasing. Since permit names alone give little indication of where a lot actually sits, cross-referencing both resources ensures you're buying a permit for a lot that actually makes sense for your routine — not just the cheapest or first available option.</p>
+        <p>One detail worth highlighting that is easy to overlook: purchasing any permit listed on this website automatically grants evening and weekend parking privileges. This allows students to park in nearly any lot on campus on weekdays after 4 PM and at any time on weekends. You can enable the evening/weekend parking layer on the Interactive Campus Map to see exactly which lots are included — a surprisingly large portion of campus opens up outside of peak hours.</p>
+    </div>
+  </div>
+
+  <div class="sidebar">
+    <div class="tip-card">
+      <h3>💡 Pro Tip</h3>
+      <p>Before purchasing, check which lots are marked as sold out directly on this page — availability changes quickly at the start of each semester and popular lots near the academic buildings go fast.</p>
+    </div>
+    <div class="info-card">
+      <h3>Resource URL</h3>
+      <a href="https://transportation.psu.edu/student-parking" target="_blank">https://transportation.psu.edu/student-parking</a>
+      <p>Opens in a new tab. This guide does not control the content of external sites.</p>
+    </div>
+  </div>
+</div>
+
+<div class="pagination">
+  <a href="resource-1-campus-map.html" class="pag-btn prev">Previous Resource</a>
+  <a href="index.html#permits" class="pag-btn back">Back to Guide</a>
+  <a href="resource-3-borough-parking.html" class="pag-btn next">Next Resource</a>
+</div>
+
+</body>
+</html>
